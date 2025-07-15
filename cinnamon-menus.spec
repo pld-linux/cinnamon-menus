@@ -63,17 +63,17 @@ Dokumentacja API biblioteki Cinnamon menu.
 %setup -q
 
 %build
-%meson build \
+%meson \
 	--default-library=shared \
 	%{!?debug:-Denable_debug=false} \
 	%{?with_apidocs:-Denable_docs=true}
 
-%ninja_build -C build
+%meson_build
 
 %install
 rm -rf $RPM_BUILD_ROOT
 
-%ninja_install -C build
+%meson_install
 
 %clean
 rm -rf $RPM_BUILD_ROOT
