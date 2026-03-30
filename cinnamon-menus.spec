@@ -5,13 +5,13 @@
 Summary:	A menu system for the Cinnamon desktop
 Summary(pl.UTF-8):	System menu dla środowiska Cinnamon
 Name:		cinnamon-menus
-Version:	6.4.0
+Version:	6.6.0
 Release:	1
 License:	LGPL v2+
 Group:		Libraries
 #Source0Download: https://github.com/linuxmint/cinnamon-menus/tags
 Source0:	https://github.com/linuxmint/cinnamon-menus/archive/%{version}/%{name}-%{version}.tar.gz
-# Source0-md5:	f71a45a748634c205076639a0df8386b
+# Source0-md5:	8a5d1d9797f57420d7a33e6af13081b5
 URL:		https://github.com/linuxmint/cinnamon
 BuildRequires:	glib2-devel >= 1:2.30
 BuildRequires:	gobject-introspection-devel >= 0.9.5
@@ -83,14 +83,14 @@ rm -rf $RPM_BUILD_ROOT
 
 %files
 %defattr(644,root,root,755)
-%doc AUTHORS NEWS README
-%attr(755,root,root) %{_libdir}/libcinnamon-menu-3.so.*.*.*
-%attr(755,root,root) %ghost %{_libdir}/libcinnamon-menu-3.so.0
+%doc AUTHORS NEWS README debian/changelog
+%{_libdir}/libcinnamon-menu-3.so.*.*.*
+%ghost %{_libdir}/libcinnamon-menu-3.so.0
 %{_libdir}/girepository-1.0/CMenu-3.0.typelib
 
 %files devel
 %defattr(644,root,root,755)
-%attr(755,root,root) %{_libdir}/libcinnamon-menu-3.so
+%{_libdir}/libcinnamon-menu-3.so
 %{_includedir}/cinnamon-menus-3.0
 %{_datadir}/gir-1.0/CMenu-3.0.gir
 %{_pkgconfigdir}/libcinnamon-menu-3.0.pc
