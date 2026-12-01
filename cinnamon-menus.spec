@@ -5,13 +5,13 @@
 Summary:	A menu system for the Cinnamon desktop
 Summary(pl.UTF-8):	System menu dla środowiska Cinnamon
 Name:		cinnamon-menus
-Version:	6.6.0
+Version:	6.8.0
 Release:	1
 License:	LGPL v2+
 Group:		Libraries
 #Source0Download: https://github.com/linuxmint/cinnamon-menus/tags
 Source0:	https://github.com/linuxmint/cinnamon-menus/archive/%{version}/%{name}-%{version}.tar.gz
-# Source0-md5:	8a5d1d9797f57420d7a33e6af13081b5
+# Source0-md5:	43d2be2e41f8a5a494612d46ff3f7fdc
 URL:		https://github.com/linuxmint/cinnamon
 BuildRequires:	glib2-devel >= 1:2.30
 BuildRequires:	gobject-introspection-devel >= 0.9.5
@@ -21,7 +21,7 @@ BuildRequires:	ninja >= 1.5
 BuildRequires:	pkgconfig
 BuildRequires:	rpm-build >= 4.6
 BuildRequires:	rpmbuild(macros) >= 2.042
-Requires:	glib2 >= 1:2.30
+Requires:	glib2%{?_isa} >= 1:2.30
 BuildRoot:	%{tmpdir}/%{name}-%{version}-root-%(id -u -n)
 
 %description
@@ -36,8 +36,8 @@ freedesktop.org.
 Summary:	Header files for cinnamon-menu library
 Summary(pl.UTF-8):	Pliki nagłówkowe biblioteki cinnamon-menu
 Group:		Development/Libraries
-Requires:	%{name} = %{version}-%{release}
-Requires:	glib2-devel >= 1:2.30
+Requires:	%{name}%{?_isa} = %{version}-%{release}
+Requires:	glib2-devel%{?_isa} >= 1:2.30
 
 %description devel
 This package provides the necessary header files for writing
